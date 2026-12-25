@@ -169,7 +169,7 @@ int main()
                  "DAC 0 % -> Spiegelbild 7 kHz " + fmt (without, 1) + " dB, DAC 100 % -> " + fmt (with, 1) + " dB");
 
         // Hörtest "DAC macht zu wenig": die Grenzfrequenz gleitet. Schon 25 % nimmt die höchsten Spiegeltöne
-        // (440 Hz, Rate 8 kHz -> 15,56 kHz) weg (kHs: > 10 kHz -60 dB bei 25 %), der Grundton bleibt gleich laut
+        // (440 Hz, Rate 8 kHz -> 15,56 kHz) weg (Referenz: > 10 kHz -60 dB bei 25 %), der Grundton bleibt gleich laut
         auto dacAt = [&] (float dac, double hz)
         {
             BitcrushDsp::Settings s;
@@ -203,7 +203,7 @@ int main()
         r.check (diff < 1.0e-6f, "Quantize 0 %: keine Bit-Reduktion (Abweichung " + fmt (diff, 7) + ")");
     }
 
-    // Standardwerte: 1 kHz bei -18 dBFS bleibt etwa gleich laut (kHs -0,4 dB)
+    // Standardwerte: 1 kHz bei -18 dBFS bleibt etwa gleich laut (Referenz -0,4 dB)
     {
         auto x = sine (1000.0, 1.0, sr, juce::Decibels::decibelsToGain (-18.0f));
         make()->process (x, BitcrushDsp::Settings {});
@@ -211,8 +211,8 @@ int main()
         r.check (std::abs (gain) < 0.5f, "Standardwerte, -18 dBFS: " + fmt (gain, 2) + " dB (soll 0 +-0,5)");
     }
 
-    // Hörtest "mehr Höhen als kHs": kein Zeit-Jitter beim Abtasten. 440 Hz, 16 Bit -> zwischen Grundton und
-    // erstem Spiegelbild (1,5 kHz .. Rate - 1,5 kHz) bleibt es leise. kHs: -96 dB bei 8 kHz; vorher PB -54 dB.
+    // Hörtest "mehr Höhen als die Referenz": kein Zeit-Jitter beim Abtasten. 440 Hz, 16 Bit -> zwischen Grundton und
+    // erstem Spiegelbild (1,5 kHz .. Rate - 1,5 kHz) bleibt es leise. Referenz: -96 dB bei 8 kHz; vorher PB -54 dB.
     {
         for (float rate : { 8000.0f, 11000.0f, 16000.0f })
         {

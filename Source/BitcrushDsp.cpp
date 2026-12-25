@@ -110,7 +110,7 @@ void BitcrushDsp::process (juce::AudioBuffer<float>& buffer, const Settings& s)
             const float box = oldHeld[ch] + newPart * (held[ch] - oldHeld[ch]);
 
             // Übergang über 2 Samples (Dreieck = quadratischer BLEP): Stufen deutlich bandbegrenzter,
-            // weniger zurückgefaltete Spiegelbilder bei krummen Raten (11 kHz: -57 -> wie kHs um -80 dB)
+            // weniger zurückgefaltete Spiegelbilder bei krummen Raten (11 kHz: -57 -> wie die Referenz um -80 dB)
             const float delta = stepNow ? held[ch] - oldHeld[ch] : 0.0f;
             const float tri = triBase[ch] + triCarry[ch] + (stepNow ? delta * 0.5f * newPart * newPart : 0.0f);
             triCarry[ch] = stepNow ? delta * (1.0f - 0.5f * juce::square (1.0f - newPart)) : 0.0f;
